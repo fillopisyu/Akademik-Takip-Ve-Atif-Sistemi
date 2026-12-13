@@ -1,56 +1,55 @@
 # Akademik Yayın ve Atıf Takip Sistemi
 
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
+
 Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağlamak, araştırmacıların ve akademisyenlerin katkılarını takip etmek ve akademik içeriklerin (yayınlar, projeler, konferanslar, ödüller vb.) bir arada sunulmasını kolaylaştırmaktır. Sistem, üniversiteler, bölümler, alanlar ve diğer akademik öğeler arasındaki ilişkileri düzenleyerek, akademik içeriklerin takibini etkili bir şekilde sağlar.
 
+## Sistem Gereksinimleri
 
-
-
-# Sistem Gereksinimleri
-
-# 1. Kullanıcı Tipleri ve Roller
+### 1. Kullanıcı Tipleri ve Roller
 - **Yazarlar (Araştırmacılar)**: Akademik içerik üreten ve yöneten araştırmacılar ve akademisyenler.
 - **Yöneticiler**: Sistemi yönetme yetkisine sahip olan ve tüm verileri düzenleyebilen kullanıcılar.
 
-# 2. Temel İşlevsel Gereksinimler
+### 2. Temel İşlevsel Gereksinimler
 
-## 2.1 Üniversite Yönetimi
+#### 2.1 Üniversite Yönetimi
 - **Üniversite Bilgisi Yönetimi**: Yeni üniversiteler sisteme eklenebilmeli; üniversiteye ait bilgiler ve adres detayları düzenlenebilir.
 - **Bölüm Yönetimi**: Üniversitelere bağlı olarak bölümler eklenebilir; her bölümün üniversiteye olan bağı tanımlanır. Gerektiğinde bölümler ve üniversiteler sistemden kaldırılabilir.
 
-## 2.2 Araştırma Alanları ve Konular
+#### 2.2 Araştırma Alanları ve Konular
 - **Araştırma Alanı Ekleme**: Yeni araştırma alanları tanımlanarak akademik içeriklere alan bazında etiketleme yapılabilir.
 - **Anahtar Kelime Yönetimi**: Yayınların ve projelerin arama kolaylığı sağlamak için anahtar kelimeler eklenebilir ve düzenlenebilir.
 
-## 2.3 Yayın Yönetimi
+#### 2.3 Yayın Yönetimi
 - **Yayın Ekleme ve Düzenleme**: Yazarlar, yayınlarının başlık, özet, tarih ve konferans bağlantılarını ekleyebilir. Yayınlar konferans veya koleksiyonlar ile ilişkilendirilebilir.
 - **Yorum Yapma ve Etkileşim**: Kullanıcılar yayınlar hakkında yorum yapabilir; yayınlara anahtar kelimeler, araştırma alanları ve ödüller eklenebilir.
 
-## 2.4 Konferans ve Proje Yönetimi
+#### 2.4 Konferans ve Proje Yönetimi
 - **Konferans Bilgileri**: Konferanslar tarih, yer gibi detaylarla sisteme eklenir ve projeler ya da yayınlar ile ilişkilendirilebilir.
 - **Proje Yönetimi**: Araştırma projeleri eklenebilir, açıklamaları ve ödülleriyle birlikte ilgili alanlarla ve finans kaynakları ile ilişkilendirilebilir.
 
-## 2.5 Ödül ve Finansman Yönetimi
+#### 2.5 Ödül ve Finansman Yönetimi
 - **Ödüller**: Akademik başarıları tanımlayan ödüller, yayın veya projeler ile ilişkilendirilebilir.
 - **Finans Kaynakları**: Araştırma projeleri için sağlanan finansal kaynak bilgileri eklenebilir ve türlerine göre kategorize edilebilir.
 
-# 3. Sistem Gereksinimleri
+### 3. Sistem Gereksinimleri
 
-## 3.1 Veritabanı Gereksinimleri
+#### 3.1 Veritabanı Gereksinimleri
 - **Veritabanı Yapısı**: Veritabanı, üniversiteler, bölümler, yayınlar, projeler, ödüller ve diğer bileşenleri içerecek şekilde yapılandırılmalıdır.
 - **İlişki Yapıları**: Dış anahtar ilişkileri doğru bir şekilde tanımlanarak veri bütünlüğü sağlanmalıdır.
 - **Veri Tutarlılığı**: Veritabanında tutarlılık sağlanmalı ve tüm tablolar arasındaki ilişkiler doğrulanmalıdır.
 
-## 3.2 Kullanıcı Arayüzü Gereksinimleri
+#### 3.2 Kullanıcı Arayüzü Gereksinimleri
 - **Yazar Arayüzü**: Yazarlar kendi yayın ve projelerini ekleyip düzenleyebileceği bir arayüze sahip olmalıdır.
 - **Arama ve Filtreleme**: Yayınlar, konferanslar ve projeler anahtar kelime, tarih, yazar ve alan bazında filtrelenebilir ve aranabilir.
 
-## 3.3 Güvenlik Gereksinimleri
+#### 3.3 Güvenlik Gereksinimleri
 - **Kimlik Doğrulama ve Yetkilendirme**: Kullanıcıların güvenli bir şekilde sisteme giriş yapabilmesi ve doğrulama sürecinden geçmesi sağlanmalıdır.
 - **Rol Tabanlı Erişim**: Kullanıcılar (yazar, yönetici, genel kullanıcı) için farklı erişim seviyeleri tanımlanarak yetki kontrolü yapılmalıdır.
 
 ## Tablolar ve İlişkiler
 
-## İlişkiler
+### İlişkiler
 
 | İlişki                     | Varlık 1         | Varlık 2           | İlişkiler   |
 |----------------------------|------------------|--------------------|-------------|
@@ -83,40 +82,36 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | Yazar Katkıda Bulunur     | Yazarlar         | Projeler           | N:N         |
 | Proje İçerir              | Projeler         | Yazarlar           | N:N         |
 
+### Tablolar
 
-## Tablolar
-
-### Universiteler
+#### Universiteler
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | universite_no    | INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | universite_adi   | VARCHAR(255)| NOT NULL                        |
 | adres            | TEXT        | NULL                            |
 
-### Bolumler
+#### Bolumler
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | bolum_no         | INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | bolum_adi        | VARCHAR(255)| NOT NULL                        |
 | universite_no    | INT         | NOT NULL, FOREIGN KEY (Universiteler) |
 
-
-### Alanlar
+#### Alanlar
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | alan_no          | INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | alan_adi         | VARCHAR(255)| NOT NULL                        |
 
-
-### Oduller
+#### Oduller
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | odul_no          | INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | odul_adi         | VARCHAR(255)| NOT NULL                        |
 | odul_aciklama    | TEXT        | NULL                            |
 
-
-### Konferanslar
+#### Konferanslar
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | konferans_no     | INT         | PRIMARY KEY, IDENTITY(1,1)      |
@@ -124,31 +119,27 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | konferans_tarihi | DATE        | NULL                            |
 | konferans_yeri   | VARCHAR(255)| NULL                            |
 
-
-### Koleksiyonlar
+#### Koleksiyonlar
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | koleksiyon_no    | INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | koleksiyon_adi   | VARCHAR(255)| NOT NULL                        |
 | aciklama         | TEXT        | NULL                            |
 
-
-### FinansKaynaklari
+#### FinansKaynaklari
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | kaynak_no        | INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | kaynak_adi       | VARCHAR(255)| NOT NULL                        |
 | kaynak_turu      | VARCHAR(255)| NULL                            |
 
-
-### AnahtarKelimeler
+#### AnahtarKelimeler
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | anahtar_kelime_no| INT         | PRIMARY KEY, IDENTITY(1,1)      |
 | anahtar_kelime   | VARCHAR(255)| NOT NULL                        |
 
-
-### Yazarlar
+#### Yazarlar
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | yazar_no         | INT         | PRIMARY KEY, IDENTITY(1,1)      |
@@ -158,8 +149,7 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | unvan            | VARCHAR(255)| NULL                            |
 | bolum_no         | INT         | NOT NULL, FOREIGN KEY (Bolumler)|
 
-
-### Yayinlar
+#### Yayinlar
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | yayin_no         | INT         | PRIMARY KEY, IDENTITY(1,1)      |
@@ -172,14 +162,14 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | alan_no          | INT         | NULL, FOREIGN KEY (Alanlar)     |
 | anahtar_kelime_no| INT         | NULL, FOREIGN KEY (AnahtarKelimeler)|
 
-### YayınYazarlar Tablosu
+#### YayınYazarlar Tablosu
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | yayin_no         | INT         | FOREIGN KEY (Yayinlar)          |
 | yazar_no         | INT         | FOREIGN KEY (Yazarlar)          |
 |                  |             | PRIMARY KEY (yayin_no, yazar_no)|
 
-### Projeler
+#### Projeler
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | proje_no         | INT         | PRIMARY KEY, IDENTITY(1,1)      |
@@ -189,14 +179,14 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | alan_no          | INT         | NOT NULL, FOREIGN KEY (Alanlar) |
 | bolum_no         | INT         | NOT NULL, FOREIGN KEY (Bolumler)|
 
-### ProjeYazarlar Tablosu
+#### ProjeYazarlar Tablosu
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
 | proje_no         | INT         | FOREIGN KEY (Projeler)          |
 | yazar_no         | INT         | FOREIGN KEY (Yazarlar)          |
 |                  |             | PRIMARY KEY (proje_no, yazar_no)|
 
-### YazarÖdüller Tablosu
+#### YazarÖdüller Tablosu
 
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
@@ -204,7 +194,7 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | odul_no          | INT         | FOREIGN KEY (Oduller)           |
 |                  |             |PRIMARY KEY  (yazar_no, odul_no) |
 
-### YayınÖdüller Tablosu
+#### YayınÖdüller Tablosu
 
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
@@ -212,7 +202,7 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 | odul_no          | INT         | FOREIGN KEY (Oduller)           |
 |                  |             | PRIMARY KEY (yayin_no, odul_no) |
 
-### ProjeÖdüller Tablosu
+#### ProjeÖdüller Tablosu
 
 | Column           | Type        | Properties                       |
 |------------------|-------------|----------------------------------|
@@ -222,15 +212,13 @@ Bu sistemin amacı, akademik çalışmaların ve projelerin yönetilmesini sağl
 
 ## Veri Tabanı E-R Diyagramı
 
-
-
 ![Veri Tabanı Şeması](https://github.com/user-attachments/assets/5e87723f-c3ce-465d-bcc9-4d19c02f45d1)
 
 ## Kurulum
 
-1. Veritabanını oluşturun ve tabloları yukarıdaki yapıya göre kurun.
-2. Bağlantı bilgilerinizi yapılandırarak veritabanına erişim sağlayın.
-3. Proje dosyalarını gerekli veritabanı bağlantısı ve uygulama ayarlarına göre yapılandırarak uygulamayı başlatın.
+1. SQL Server'da yeni bir veritabanı oluşturun.
+2. Tüm tabloları ve ilişkileri kurmak için `tables_and_relations.sql` betiğini bu veritabanında çalıştırın.
+3. Uygulamanızın bağlantı ayarlarını bu veritabanına yönlendirin.
 
 ## Lisans
 Bu proje MIT lisansı ile lisanslanmıştır.
